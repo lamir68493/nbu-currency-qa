@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Конвертер валют за офіційним курсом НБУ">
+  <title>Курс валют · NBU Exchange</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NBU Exchange — на початок">
+      <span class="brand-mark">₴</span><span>NBU <b>EXCHANGE</b></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span> Офіційні курси НБУ <span id="rate-date">Завантаження…</span></div>
+  </header>
+  <main id="top" class="page">
+    <section class="hero">
+      <div class="eyebrow">КУРСИ ТА КОНВЕРТАЦІЯ</div>
+      <h1>Валюта. <span>Без зайвого.</span></h1>
+      <p>Актуальні офіційні курси та швидкий розрахунок у зручному форматі.</p>
+    </section>
+    <section class="panel rates-panel" aria-labelledby="rates-title">
+      <div class="section-head">
+        <div><span class="section-kicker">01 / ОГЛЯД</span><h2 id="rates-title">Обрані валюти</h2></div>
+        <button id="reset-currencies" class="button button-quiet" type="button">Скинути вибір <span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="currency-picker">
+        <label for="currency-select">Додати валюту до списку</label>
+        <div class="picker-row">
+          <select id="currency-select" aria-label="Виберіть валюту для додавання"></select>
+          <button id="add-currency" class="button button-primary" type="button">+ Додати</button>
+        </div>
+        <div id="selected-tags" class="selected-tags" aria-label="Вибрані валюти"></div>
+      </div>
+      <div id="rates-grid" class="rates-grid" aria-live="polite"><div class="state-message">Отримуємо курси НБУ…</div></div>
+      <div id="rates-error" class="notice notice-error" hidden></div>
+      <div class="panel-foot"><span class="foot-icon">↗</span> Курси наведено за 1 одиницю валюти в гривнях (UAH).</div>
+    </section>
+    <section class="panel converter-panel" aria-labelledby="converter-title">
+      <div class="section-head">
+        <div><span class="section-kicker">02 / РОЗРАХУНОК</span><h2 id="converter-title">Конвертер валют</h2></div>
+        <span class="badge">NBU RATE</span>
+      </div>
+      <div class="converter-layout">
+        <div class="converter-form">
+          <label for="amount">Сума</label>
+          <div class="amount-wrap"><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100" placeholder="Введіть суму"><span class="amount-hint">Введіть значення</span></div>
+          <div class="currency-pair">
+            <div><label for="from-currency">З валюти</label><select id="from-currency"></select></div>
+            <button id="swap-currencies" class="swap-button" type="button" aria-label="Поміняти валюти місцями" title="Поміняти місцями">⇄</button>
+            <div><label for="to-currency">У валюту</label><select id="to-currency"></select></div>
+          </div>
+          <button id="convert-button" class="button button-primary convert-button" type="button">Конвертувати <span>→</span></button>
+          <p id="input-error" class="field-error" role="alert"></p>
+        </div>
+        <div class="result-card">
+          <span class="result-label">РЕЗУЛЬТАТ</span>
+          <div id="result-value" class="result-value">—</div>
+          <div id="result-description" class="result-description">Введіть суму та виберіть валюти</div>
+          <div class="result-divider"></div>
+          <div class="rate-detail"><span>Курс конвертації</span><b id="conversion-rate">—</b></div>
+        </div>
+      </div>
+      <div class="panel-foot"><span class="foot-icon">ⓘ</span> Розрахунок використовує офіційний курс НБУ. Банківські комісії не враховано.</div>
+    </section>
+    <footer><span>© <span id="year"></span> NBU Exchange</span><span>Дані: Національний банк України · <a href="https://bank.gov.ua/" target="_blank" rel="noopener">bank.gov.ua</a></span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
